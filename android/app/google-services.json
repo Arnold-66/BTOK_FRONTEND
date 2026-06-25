@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "72248586895",
+    "project_id": "btok-2f16e",
+    "storage_bucket": "btok-2f16e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:72248586895:android:9e836a226ac42b79bf36fa",
+        "android_client_info": {
+          "package_name": "com.example.btok"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3557xBJ5slp3H4vb2IFfrLqH4AQKx1go"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
