@@ -153,7 +153,9 @@ class _HomePageState extends State<HomePage> {
                       crossAxisCount: 2,
                       mainAxisSpacing: 16,
                       crossAxisSpacing: 16,
-                      childAspectRatio: 1.1,
+                      // 1.1 made the cells too short on narrow screens -- the
+                      // title + 2-line description overflowed the card bottom.
+                      childAspectRatio: 0.92,
                       children: [
                         _buildFeatureCard(
                           icon: Icons.gesture,
@@ -211,35 +213,40 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildStepCard(
-                            number: "1",
-                            title: "Type or Speak",
-                            description: "Enter text or use voice input",
-                            isDarkMode: isDarkMode,
+                    // IntrinsicHeight + stretch keeps the three cards the same
+                    // height regardless of how their descriptions wrap.
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: _buildStepCard(
+                              number: "1",
+                              title: "Type or Speak",
+                              description: "Enter text or use voice input",
+                              isDarkMode: isDarkMode,
+                            ),
                           ),
-                        ),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: _buildStepCard(
-                            number: "2",
-                            title: "AI Translation",
-                            description: "Our AI converts to sign language",
-                            isDarkMode: isDarkMode,
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: _buildStepCard(
+                              number: "2",
+                              title: "AI Translation",
+                              description: "Our AI converts to sign language",
+                              isDarkMode: isDarkMode,
+                            ),
                           ),
-                        ),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: _buildStepCard(
-                            number: "3",
-                            title: "Avatar Signs",
-                            description: "3D avatar performs the signs",
-                            isDarkMode: isDarkMode,
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: _buildStepCard(
+                              number: "3",
+                              title: "Avatar Signs",
+                              description: "3D avatar performs the signs",
+                              isDarkMode: isDarkMode,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -258,32 +265,39 @@ class _HomePageState extends State<HomePage> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _buildStatCard(
-                      number: "500+",
-                      label: "Signs Available",
-                      icon: Icons.sign_language,
+                    // Expanded cells so long labels shrink instead of pushing
+                    // the row past the screen edge.
+                    Expanded(
+                      child: _buildStatCard(
+                        number: "500+",
+                        label: "Signs Available",
+                        icon: Icons.sign_language,
+                      ),
                     ),
                     Container(
                       width: 1,
                       height: 50,
                       color: Colors.white24,
                     ),
-                    _buildStatCard(
-                      number: "1000+",
-                      label: "Active Users",
-                      icon: Icons.people,
+                    Expanded(
+                      child: _buildStatCard(
+                        number: "1000+",
+                        label: "Active Users",
+                        icon: Icons.people,
+                      ),
                     ),
                     Container(
                       width: 1,
                       height: 50,
                       color: Colors.white24,
                     ),
-                    _buildStatCard(
-                      number: "24/7",
-                      label: "Available",
-                      icon: Icons.access_time,
+                    Expanded(
+                      child: _buildStatCard(
+                        number: "24/7",
+                        label: "Available",
+                        icon: Icons.access_time,
+                      ),
                     ),
                   ],
                 ),
@@ -425,27 +439,32 @@ class _HomePageState extends State<HomePage> {
                 color: color.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(15),
               ),
-              child: Icon(icon, color: color, size: 40),
+              child: Icon(icon, color: color, size: 36),
             ),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: isDarkMode ? Colors.white : Colors.black87,
+            const SizedBox(height: 10),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                title,
+                style: GoogleFonts.poppins(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: isDarkMode ? Colors.white : Colors.black87,
+                ),
+                maxLines: 1,
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 6),
             Text(
               description,
               style: GoogleFonts.poppins(
                 fontSize: 11,
+                height: 1.3,
                 color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade600,
               ),
               textAlign: TextAlign.center,
-              maxLines: 2,
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
           ],
@@ -490,20 +509,25 @@ class _HomePageState extends State<HomePage> {
           Text(
             title,
             style: GoogleFonts.poppins(
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: FontWeight.bold,
               color: isDarkMode ? Colors.white : Colors.black87,
             ),
             textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 5),
           Text(
             description,
             style: GoogleFonts.poppins(
               fontSize: 11,
+              height: 1.3,
               color: isDarkMode ? Colors.grey.shade400 : Colors.grey.shade600,
             ),
             textAlign: TextAlign.center,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -519,19 +543,28 @@ class _HomePageState extends State<HomePage> {
       children: [
         Icon(icon, color: Colors.white, size: 24),
         const SizedBox(height: 8),
-        Text(
-          number,
-          style: GoogleFonts.poppins(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            number,
+            style: GoogleFonts.poppins(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+            maxLines: 1,
           ),
         ),
-        Text(
-          label,
-          style: GoogleFonts.poppins(
-            fontSize: 11,
-            color: Colors.white70,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            style: GoogleFonts.poppins(
+              fontSize: 11,
+              color: Colors.white70,
+            ),
+            maxLines: 1,
+            textAlign: TextAlign.center,
           ),
         ),
       ],
@@ -568,27 +601,32 @@ class _HomePageState extends State<HomePage> {
                 child: Icon(Icons.person, color: Color(0xFF5DADE2)),
               ),
               const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: isDarkMode ? Colors.white : Colors.black87,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: isDarkMode ? Colors.white : Colors.black87,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  Text(
-                    role,
-                    style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      color: isDarkMode ? Colors.grey.shade500 : Colors.grey.shade600,
+                    Text(
+                      role,
+                      style: GoogleFonts.poppins(
+                        fontSize: 11,
+                        color: isDarkMode ? Colors.grey.shade500 : Colors.grey.shade600,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              const Spacer(),
               Icon(Icons.format_quote, color: Color(0xFF5DADE2).withOpacity(0.3)),
             ],
           ),

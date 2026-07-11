@@ -1,16 +1,17 @@
-# btok
+### Prerequisites
 
-A new Flutter project.
+- **Flutter SDK** (Dart ^3.7) — https://docs.flutter.dev/get-started/install
+- **JDK 17** — point Flutter at it: `flutter config --jdk-dir <path-to-jdk17>`
+- **Android SDK** (installed automatically with Android Studio)
+- An Android phone with USB debugging, or an emulator (minSdk 26)
 
-## Getting Started
+### Steps
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run                          # debug, on a connected device
+flutter build apk --release --split-per-abi   # release APKs
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Release APKs land in `build/app/outputs/flutter-apk/`; install
+`app-arm64-v8a-release.apk` on modern phones.
